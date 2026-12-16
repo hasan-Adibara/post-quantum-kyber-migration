@@ -210,3 +210,28 @@ train," because vendor PQ support is a moving floor:
 The pattern: encryption-only endpoints are easy, anything that terminates,
 inspects, or signs is where the years go.
 
+## The signature side hurts more than the KEM side
+
+Everyone plans for Kyber and forgets that signatures are the harder half of
+the migration. ML-DSA (Dilithium, FIPS 204) public keys are ~1.3–2.6 KB and
+signatures ~2.4–4.6 KB — versus ~70–500 bytes for ECDSA chains today. That
+size lands in places with hard structural limits:
+
+- **TLS certificate chains:** a full PQ chain pushes tens of KB through the
+  handshake; fine for broadband, painful for embedded
+- **Firmware images:** signature overhead per signed object multiplies across
+  OTA update channels sized years ago
+- **Code signing:** build pipelines, notarization services, and the Windows
+  Authenticode ecosystem all have size and format assumptions to unwind
+- **PKI itself:** cross-certification, name constraints, and the CA ecosystem
+  move on certificate-lifecycle timescales — years by design
+
+The sequencing consequence: **KEM work is a configuration project; signature
+work is a PKI and procurement project.** They have completely different clocks.
+Estates that start signature migration later than KEM migration end up with
+quantum-safe key exchange protecting sessions authenticated by classical
+signatures — which fixes HNDL (the data-secrecy problem) but leaves the
+authentication window open. That is the correct order anyway: HNDL is the
+near-term threat; forged-identity is the day-one-of-CRQC threat. But make the
+trade-off consciously and write it down.
+
