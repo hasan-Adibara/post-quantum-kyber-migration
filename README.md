@@ -341,3 +341,30 @@ The audit hook that keeps it real: external assessment of the register's
 accuracy. A register that claims 90% coverage but scans at 60% has a process
 problem, not a documentation problem.
 
+## The honest counterargument
+
+Steel-manning the "wait" position, because a migration plan that cannot argue
+against itself is a plan for a calm world:
+
+**"CRQC timelines have slipped before."** True. But HNDL does not care when
+the computer arrives — it cares when the data loses value. The wait position
+only wins for data whose secrecy dies before the earliest credible CRQC date,
+and that is a claim about *your data*, which is checkable. Do the check; let
+the result argue, not the anxiety.
+
+**"Hybrid protocols might have bugs we inherit."** Also true, and the
+counter-logic is symmetric: if ML-KEM is broken, the hybrid is as safe as
+today; if X25519 is broken, the hybrid is as safe as ML-KEM alone. The joint
+construction is weaker than the stronger component only if the *combination*
+itself is broken, and XWing-style KDF constructions have had serious review.
+The residual risk is implementation freshness, which is a testing problem,
+not a reason to keep all your eggs in the classical basket.
+
+**"The estate cannot afford it."** Then the inventory tells you what fraction
+you *can* afford, and that fraction is the answer to "what are we doing about
+quantum risk?" — a much better answer than a program that never starts.
+
+The strongest version of waiting is not "do nothing"; it is "inventory now,
+migrate the HNDL-critical traffic, and re-evaluate timelines annually." Which
+is, at that point, just... the plan in this document, minus the drama.
+
