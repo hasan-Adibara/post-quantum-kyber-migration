@@ -400,3 +400,31 @@ A concrete trace of a wave-1 deployment, with the artifacts each step leaves:
    long-lived-secret coverage: 0% → 87% in six weeks. The curve exists now,
    and the next region is a copy of this trace, not a new project.
 
+## Telco overlay: 3GPP and GSMA context
+
+For operator estates, the migration inherits telecom's own clock and
+institutions:
+
+- **3GPP TS 33.210/33.310** govern the network-domain security (NDS/IP) and
+  the PKI behind it — Zy12/Operator certificate profiles. PQ support there
+  follows the standards' amendment cycle, which trails NIST by years. Plan
+  around the profile updates, not vendor press releases.
+- **GSMA FS.31 / FS.40** baseline and post-quantum guidance documents are the
+  operator-facing control catalog; map the migration waves onto FS controls so
+  the program reads natively to a telco auditor.
+- **Subscriber-identity protection** (SUCI in 5G) already uses ECIES with
+  curve keys — the home network's protection of the IMSI is a concrete,
+  standard-anchored PQ candidate inside the core, and it is on operator
+  roadmaps ahead of most transport work.
+- **Interconnect reality:** NDS/IP links to roaming partners move at the
+  pace of the slowest peer and the commercial calendar. The interconnect PQ
+  conversation is bilateral; the security team cannot close it alone, and
+  pretending otherwise produces plans that quietly never execute.
+- **The signaling-estate trap:** Diameter and SS7-adjacent infrastructure
+  often runs long-lived appliances with no PQ path at all. Those belong in the
+  "unfixable" register category with compensating segmentation controls.
+
+The telco-specific sequencing rule: mobile-core transport that crosses
+interconnect or carries long-lived subscriber data leads; the access edge
+follows the handset ecosystem, which is slower than every other clock here.
+
