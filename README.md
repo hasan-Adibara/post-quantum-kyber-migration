@@ -159,3 +159,28 @@ the algorithm choice, is the project.
 The senior shortcut: the network team already has most of this in flow data
 and firewall logs. The security team that asks them nicely gets a month ahead.
 
+## Crypto agility: what the word should mean
+
+Vendors say "crypto-agile" to mean "someday you'll be able to swap the
+algorithm." The operational definition is narrower and checkable: **the time
+and risk to replace a key-exchange algorithm everywhere it runs, without a
+flag day.** Anything else is marketing.
+
+What agility actually requires:
+
+- **Algorithm IDs at every trust boundary.** Protocols that hardcode "the key
+  exchange" cannot be migrated; protocols that negotiate it can. This is why
+  TLS survived its entire history of suite churn and IPsec IKEv1 did not.
+- **Key metadata that travels with keys.** A key store where you cannot tell
+  what algorithm a key belongs to without loading it is not agile, it is a
+  landfill.
+- **Two-algorithm operation.** Real agility means running old and new side by
+  side per endpoint — which is exactly what the hybrid construction gives you
+  for free on the KEM side. Plan verification, not just negotiation.
+- **A tested rollback.** The first time you enable a PQ suite fleet-wide, you
+  need the off-switch rehearsed. Any feature whose rollback is untested is not
+  a feature, it is a bet.
+
+The audit question that cuts through vendor slides: *"Show me you changed the
+key exchange algorithm on a running system. Show me the rollback."*
+
