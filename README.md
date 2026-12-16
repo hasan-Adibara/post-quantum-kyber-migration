@@ -293,3 +293,28 @@ and after, per region. The CPU cost is negligible; the size cost is real on
 lossy paths. If nobody measured, the answer in the steering committee is
 anecdote, and anecdotes lose to a skeptical CFO.
 
+## The attacker's view of your migration
+
+Red-team perspective on PQ estates, because the migration creates its own
+attack surface:
+
+- **Downgrade is the new legacy.** During the years of hybrid coexistence,
+  every endpoint supports classical fallback. An active attacker (or a
+  position at the middlebox) wants the fallback negotiated. Watch for tooling
+  that strips PQ groups from ClientHello — TLS inspection gear effectively
+  does this by design, which means your own security stack may be your
+  largest downgrade oracle.
+- **Hybrid implementation bugs are fresh attack surface.** The concatenation
+  KDF, the dual-key handling, the new negotiation states: code paths with
+  months, not years, of review hours. The churn-analysis instinct applies —
+  the freshest code in TLS stacks right now is the PQ code.
+- **Inventory leaks.** PQ support is fingerprintable; an external scan
+  reveals which gateways upgraded and which did not. That is a roadmap of
+  your weakest crypto endpoints, published to anyone who scans.
+- **The un-updated tail is the target.** Nobody attacks the hybrid handshake;
+  they attack the legacy endpoint still inside the trust boundary that the
+  hybrid traffic trusts.
+
+None of this argues against migrating. It argues for migrating with the same
+adversarial testing you would apply to any other change to the trust boundary.
+
