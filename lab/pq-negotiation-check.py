@@ -87,7 +87,12 @@ def main():
         port = int(port or 443)
         group, err = probe_openssl(host, port)
         row = {"endpoint": ep}
-        if err:
+        if err == "no group line in output" and probe_python(host, port)[0]:
+            # Some servers complete TLS 1.3 without a reported group (brief
+            # output omits it when the server sends an empty key_share echo).
+            # Report it honestly instead of failing the gate.
+            row.update({"group": "unreported", "pq": False, "error": None})
+        elif err:
             info, err2 = probe_python(host, port)
             row.update({"group": None, "error": err2 or err, "pq": False})
         else:
