@@ -132,3 +132,30 @@ post-quantum property silently evaporated on the resumed session.
 estate will not deploy until 2029. The compliance checkbox is checked. The
 traffic is still classical.
 
+## The inventory method that actually finishes
+
+The inventory is where migrations die, so run it like recon, not like an
+audit. Three sources of truth, none sufficient alone:
+
+**1. Config truth.** Scan what is running: TLS versions and suites from
+network scans (`ssl-enum-ciphers` and friends), VPN gateway configs, SSH KEX
+algorithms, VPN IPsec proposals. This finds what the machines say.
+
+**2. Code truth.** Grep the source and dependency trees for crypto library
+imports (OpenSSL, BouncyCastle, wolfSSL, mbedTLS, python `cryptography`,
+Go `crypto/tls`...) and for hardcoded algorithms. This finds what the
+applications say.
+
+**3. Certificate truth.** Parse every certificate's key type and expiry. The
+certificate inventory doubles as the migration calendar: a cert expiring in
+2027 is a natural migration slot; an RSA-4096 root expiring in 2038 is a
+different conversation entirely.
+
+Merge them into one register with a row per crypto-relevant endpoint, and give
+every row three fields: key exchange type, data-secrecy class (the HNDL table),
+and changeability (config / code / hardware / unfixable). The register, not
+the algorithm choice, is the project.
+
+The senior shortcut: the network team already has most of this in flow data
+and firewall logs. The security team that asks them nicely gets a month ahead.
+
