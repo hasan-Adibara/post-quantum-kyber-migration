@@ -264,3 +264,32 @@ retired get a compensating control or a documented risk acceptance with an
 owner and an expiry. "We'll replace it eventually" is not a control; it is a
 deferral pretending to be one.
 
+## How to test a PQ deployment without lying to yourself
+
+The deployment test that matters is not "does the handshake complete." It is:
+
+**1. Negotiation truth from the wire.** Capture real handshakes (or read
+TLS key logs) and verify the negotiated group is actually the hybrid —
+`X25519MLKEM768`, not `X25519` because the client fell back. Fallback is the
+silent failure mode: everything works, nothing is quantum-safe. Alert on the
+fallback rate per client-class; a falling PQ rate after an upgrade is an
+incident.
+
+**2. The middlebox matrix.** Before fleet rollout, test every TLS-touching
+middlebox in the path — inspection appliances, WAF, LB, the DLP tools — with
+hybrid handshakes. The test matrix is derived from the network map, not from
+the vendor's compatibility list.
+
+**3. Client-class census.** Your user-agent and client-version telemetry tells
+you exactly which client classes will fail or fall back. Size the blast radius
+before rollout, not after the ticket queue fills.
+
+**4. MTU-sensitive paths.** QUIC and DTLS endpoints, mobile networks, the
+branch-office links with 1,400-byte MTUs: handshake-success testing there, not
+just datacenter-to-datacenter.
+
+**5. Performance honesty.** Measure the handshake latency distribution before
+and after, per region. The CPU cost is negligible; the size cost is real on
+lossy paths. If nobody measured, the answer in the steering committee is
+anecdote, and anecdotes lose to a skeptical CFO.
+
