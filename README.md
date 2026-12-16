@@ -482,3 +482,29 @@ For the engineers touching the libraries — the bugs that matter:
   constant-time claims' evidence, and the key-generation entropy source. Have
   the answers before the assessment, not during it.
 
+## The senior view
+
+**What stops working at scale.** The per-endpoint decision process that works
+for fifty endpoints collapses at fifty thousand. At fleet scale the migration
+becomes an engineering platform: the register drives automation (config
+generation from the register, not hand-edits), the rollout system reuses the
+same progressive-delivery machinery as any other fleet change, and the
+crypto-agility abstraction stops being a library concern and becomes an
+infrastructure product with an SLA. The senior contribution is designing the
+*migration machine*, not migrating endpoints by hand.
+
+**What senior engineers do differently.** They resist the algorithm
+conversation until the inventory exists; they price the unfixable tail early
+(procurement and hardware refresh are the real critical path, and they start
+those conversations in week one); and they keep the honest counterargument
+alive in the steering committee, because a migration that cannot explain its
+own urgency gets cancelled by the first budget cycle that hurts.
+
+**Where it chains.** The inventory method is reconnaissance discipline
+(`osint-methodology-notes`, `recon-automation`); the failure-mode catalog and
+middlebox matrix reuse `proxy-waf-assessment-notes` and
+`load-balancer-security-review`; the downgrade-oracle and attacker-view
+analysis extends `ssl-tls-configuration-review` and `detection-evasion-research`;
+the governance artifacts pair with `risk-assessment-method-notes` and
+`nist-csf-mapping-playbook`; and the telco overlay plugs into `telco-security-notes`
+and `gsma-fs-baseline-notes`.
