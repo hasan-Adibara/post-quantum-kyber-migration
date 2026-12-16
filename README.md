@@ -184,3 +184,29 @@ What agility actually requires:
 The audit question that cuts through vendor slides: *"Show me you changed the
 key exchange algorithm on a running system. Show me the rollback."*
 
+## Vendor reality, 2026
+
+What the estate's actual vendors can do today, from deployment experience and
+their public roadmaps — treat every row as "verify against your firmware
+train," because vendor PQ support is a moving floor:
+
+- **TLS edge (CDN, cloud LBs):** furthest along. X25519MLKEM768 is generally
+  available on the big hyperscalers and CDNs; enabling it is often a config
+  change. This is the fastest real win in the whole program.
+- **Enterprise TLS inspection / WAF / LB appliances:** the weak point. Several
+  major vendors shipped PQ inspection support late or partially; unpatched
+  fleets silently break or, worse, silently strip PQ from the handshake.
+- **VPN gateways (SSL and IPsec):** IKEv2 RFC 9370 multiple-KEX support is
+  shipping unevenly; SSL-VPN PQ support varies by model generation. Expect the
+  hardware-refresh conversation here; budgets hide in it.
+- **SSH:** OpenSSH has had hybrid NTRU/X25519-style options for years and
+  ML-KEM hybrids are landing; the estate's PuTTY and old OpenSSH clients are
+  the tail.
+- **HSMs and smartcards:** ML-KEM keygen/encaps support exists on current
+  generations; anything in a 2016-generation HSM is a procurement cycle.
+- **Telco core:** vendor roadmaps are the slowest of all — see the telco
+  section later.
+
+The pattern: encryption-only endpoints are easy, anything that terminates,
+inspects, or signs is where the years go.
+
