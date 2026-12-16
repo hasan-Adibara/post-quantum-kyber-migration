@@ -538,6 +538,35 @@ Ninety days does not finish a migration. It converts it from a topic into a
 program with a curve, an owner, and a budget line — which is the only form
 that survives contact with an organization.
 
+
+## The lab
+
+Working tools, not diagrams. Each one maps to a section above:
+
+| File | What it does | Section |
+|---|---|---|
+| [`lab/pq-negotiation-check.py`](lab/pq-negotiation-check.py) | Active probe: which group did the handshake actually negotiate? PQ/classical verdict per endpoint, exit-code wired for change-window gates. | Testing |
+| [`lab/crypto-inventory-scan.sh`](lab/crypto-inventory-scan.sh) | Config-truth collector: SSH KEX, cert key types/expiries, listeners → TSV for the register. | Inventory |
+| [`lab/mtu-probe.py`](lab/mtu-probe.py) | Does a PQ-sized ClientHello survive the path? Fragment-limited OpenSSL probes find the silent-drop wall. | Failure modes |
+| [`lab/mlkem-implicit-rejection-test.py`](lab/mlkem-implicit-rejection-test.py) | CI test for the FIPS 203 behavior contract: corrupted ciphertexts must return pseudorandom secrets, not errors. Catches wrapper oracles. | Pitfalls |
+| [`configs/nginx-hybrid.conf`](configs/nginx-hybrid.conf) | nginx + OpenSSL ≥ 3.5 hybrid config, with the resumption trap commented where it bites. | Testing |
+| [`lab/register-template.csv`](lab/register-template.csv) | The register format with one honest row included (the kiosk fleet, accepted with an owner). | Governance |
+| [`lab/register-drift-check.py`](lab/register-drift-check.py) | Register vs. wire truth. A register that is never falsified is decoration. | Governance |
+| [`lab/sigma-pq-fallback.yml`](lab/sigma-pq-fallback.yml) | Detection: fallback spikes and middlebox rejections during coexistence. | Detection |
+
+Quick start:
+
+```bash
+python lab/pq-negotiation-check.py api.corp.example:443     # is it actually PQ?
+bash  lab/crypto-inventory-scan.sh register-raw.tsv          # build the register
+python lab/mlkem-implicit-rejection-test.py                  # test your wrapper, not the reference
+python lab/register-drift-check.py register.csv              # keep the register honest
+```
+
+Everything assumes OpenSSL ≥ 3.5 for hybrid groups and liboqs-python for the
+ML-KEM contract test. Lab-grade tools: good enough to gate a rollout, not a
+substitute for the audit trail a regulated environment needs.
+
 ---
 
 Open to senior offensive security roles anywhere — remote, hybrid, or
