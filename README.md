@@ -235,3 +235,32 @@ authentication window open. That is the correct order anyway: HNDL is the
 near-term threat; forged-identity is the day-one-of-CRQC threat. But make the
 trade-off consciously and write it down.
 
+## Sequencing: what moves first
+
+Given the inventory register from earlier, the ordering writes itself. The
+decision path I use:
+
+**Wave 1 — external TLS with long-lived secrets.** Internet-facing TLS where
+HNDL applies, on infrastructure that already supports X25519MLKEM768. Fastest
+risk reduction per unit of effort; usually weeks, not months. Roll out with
+PQ-preference negotiation, watch handshake failure rates per client-class, roll
+back per-endpoint if a client cluster breaks.
+
+**Wave 2 — the internal crown jewels.** Service-to-service traffic carrying
+long-lived secrets (the database replication stream, the key distribution
+service, the backup pipeline). These are config/code changes on infrastructure
+you own — no third-party dependency, and the data classes demand it.
+
+**Wave 3 — remote access.** VPN gateways and their clients, together, because
+a gateway without PQ clients is a promise, not a capability. Expect the
+hardware-refresh negotiation; start it early, it is the long pole.
+
+**Wave 4 — signatures and PKI.** The slowest clock: certificate authorities,
+code signing, firmware signing. Start the CA conversation in wave 1 so it can
+land by wave 4.
+
+**Not in any wave — the unfixable.** Systems that cannot change and cannot be
+retired get a compensating control or a documented risk acceptance with an
+owner and an expiry. "We'll replace it eventually" is not a control; it is a
+deferral pretending to be one.
+
