@@ -54,3 +54,30 @@ burns fast. Second, authentication is a different clock: a forged signature is
 devastating the day it is forged, so code signing and firmware verification
 have a HNDL problem of their own (signed malware dated today verifies forever).
 
+## What an operator needs to know about Kyber (ML-KEM)
+
+Skip the lattice math; these are the operational facts.
+
+**The three parameter sets, and the only one most will use:**
+
+| Set | Public key | Ciphertext | Shared secret | NIST security |
+|---|---|---|---|---|
+| ML-KEM-512 | 800 B | 768 B | 32 B | Cat 1 (~AES-128) |
+| ML-KEM-768 | 1,184 B | 1,088 B | 32 B | Cat 3 (~AES-192) |
+| ML-KEM-1024 | 1,568 B | 1,568 B | 32 B | Cat 5 (~AES-256) |
+
+ML-KEM-768 is where the industry converged (Chrome, Cloudflare, AWS all
+defaulted to it). The sizes matter more than the security levels: keys and
+ciphertexts are roughly 10–20x larger than an ECDH P-256 exchange, and that
+size difference is where every operational problem in this document comes from.
+
+**The API shape is two calls:** `encaps(pk) -> (ct, ss)` on the client,
+`decaps(sk, ct) -> ss` on the server. If your crypto library makes this look
+complicated, the complexity is the library's, not the algorithm's.
+
+**One property worth knowing:** decapsulation does not fail loudly on a
+corrupted ciphertext in the way RSA decryption errors — ML-KEM is designed
+with implicit rejection, returning a pseudorandom secret instead of an error,
+specifically to kill chosen-ciphertext oracles. If your wrapper surfaces
+"decryption failed" errors from Kyber, your wrapper is wrong.
+
