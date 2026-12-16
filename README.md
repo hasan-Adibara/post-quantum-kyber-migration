@@ -81,3 +81,26 @@ with implicit rejection, returning a pseudorandom secret instead of an error,
 specifically to kill chosen-ciphertext oracles. If your wrapper surfaces
 "decryption failed" errors from Kyber, your wrapper is wrong.
 
+## The hybrid question: X25519+ML-KEM-768
+
+Nobody serious deploys ML-KEM alone. The standard construction is a hybrid:
+concatenate a classical ECDH secret with an ML-KEM secret through a KDF
+(X25519MLKEM768, the IETF-approved combination; XWing is the standalone draft).
+The logic: if Kyber has a surprise weakness, you still have X25519; when
+quantum arrives, you still have Kyber. You are protected by whichever survives.
+
+**The costs, honestly:**
+
+- Handshake grows by ~2.3 KB per direction — the ClientHello key share alone
+  crosses 1 KB, which breaks assumptions in MTU-sensitive paths
+- Every middlebox that inspects TLS has new ClientHello shapes to choke on
+- CPU cost is negligible on servers, measurable on embedded clients
+
+**Where hybrids are overkill:** internal east-west traffic between services
+whose data dies in hours does not need to pay the size tax. The hybrid belongs
+where HNDL applies — external TLS, anything carrying long-lived secrets.
+
+The operational mistake to avoid: letting the hybrid debate stall the
+inventory work. Hybrid-or-not is a per-endpoint decision; the inventory is
+global and blocking.
+
