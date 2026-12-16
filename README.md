@@ -368,3 +368,35 @@ The strongest version of waiting is not "do nothing"; it is "inventory now,
 migrate the HNDL-critical traffic, and re-evaluate timelines annually." Which
 is, at that point, just... the plan in this document, minus the drama.
 
+## One hybrid TLS rollout, start to finish
+
+A concrete trace of a wave-1 deployment, with the artifacts each step leaves:
+
+1. **Register row created.** `api.corp.example:443 — ECDHE-RSA — data class:
+   long-lived — changeable: config`. The row cites its scan source and date.
+
+2. **Client-class census.** Telemetry shows 94% of connections are modern
+   browsers (PQ-capable), 5% enterprise Python clients (depends on OpenSSL
+   build), 1% an ancient kiosk fleet (will fail or fall back — accepted with
+   ticket reference).
+
+3. **Middlebox matrix passes.** The inspection appliance in DC2 rejects the
+   hybrid ClientHello — vendor hotfix applied and verified before rollout.
+   This is the step that saves the incident.
+
+4. **Canary rollout.** 1% of traffic, PQ-preferred. Fallback rate monitored;
+   latency P99 compared. First real fallback spike: the enterprise Python
+   clients linking a distro OpenSSL without the hybrid — pinned, and a
+   remediation ticket with an owner.
+
+5. **Fleet rollout** in maintenance windows per region. Rollback rehearsed the
+   week before: the off-switch is one config flag, tested.
+
+6. **Verification from the wire.** Post-rollout capture confirms negotiated
+   group is `X25519MLKEM768` on 99.2% of sessions; the residual is the kiosk
+   fleet, documented in the register row.
+
+7. **Register updated, board slide gets its data point:** external TLS
+   long-lived-secret coverage: 0% → 87% in six weeks. The curve exists now,
+   and the next region is a copy of this trace, not a new project.
+
