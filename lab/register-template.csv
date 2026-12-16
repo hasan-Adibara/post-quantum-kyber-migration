@@ -1,0 +1,5 @@
+endpoint,service,key_exchange,data_class_secrecy_lifetime,changeability,register_owner,last_verified,pq_status,notes
+api.corp.example:443,external TLS,ECDHE-RSA-AES256-GCM,long (>2040),config,web-platform,2026-12-16,classical,wave-1 candidate; hybrid verified in lab
+vpn.corp.example:443,SSL VPN,ECDHE,long (>2040),hardware-vendor,netops,2026-12-16,classical,gateway firmware refresh Q3-2027; long pole
+db-replica.internal:5432,postgres TLS,ECDHE,long (>2040),code,dba,2026-12-16,classical,wave-2 crown jewel
+kiosk-fleet:443,legacy client,X25519,ephemeral,unfixable,ops,2026-12-16,classical-fallback-accepted,accepted: Head of Ops, revisit 2027-Q3
