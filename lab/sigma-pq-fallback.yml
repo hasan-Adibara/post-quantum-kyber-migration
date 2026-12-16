@@ -1,0 +1,35 @@
+title: PQ-to-classical fallback spike on TLS service
+id: 7f3a1c2e-8b44-4d0e-9f21-5a6b7c8d9e01
+status: experimental
+description: >
+  During PQ migration coexistence, negotiated-group telemetry should show a
+  stable ML-KEM share per service. A drop means something started downgrading:
+  a new unmanaged client, or a middlebox stripping PQ groups. Either is worth
+  a look before it becomes the norm.
+author: Hasan Adibara
+date: 2026/12/16
+tags:
+  - attack.t1557          # adversary-in-the-middle (downgrade adjacency)
+  - pq.migration
+logsource:
+  category: proxy
+  # or your TLS telemetry pipeline (JA4 field from flow logs)
+detection:
+  selection_classical:
+    tls_ja4_group:|-
+      X25519*
+  filter_known_legacy:
+    client_class:|-
+      kiosk*
+      legacy-lab*
+  condition: selection_classical and not 1 of filter_*
+falsepositives:
+  - Legitimate legacy clients added without register update
+level: medium
+---
+
+# title: middlebox rejects PQ ClientHello
+# id: 8a4b2c3d-9c55-4e1f-a032-6b7c8d9e0f12
+# description: RST-after-ClientHello from inspection appliances on PQ-sized
+#   handshakes. Catches WAF/inspection firmware changes before customers do.
+# level: high
