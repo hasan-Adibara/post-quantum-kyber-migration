@@ -428,3 +428,32 @@ The telco-specific sequencing rule: mobile-core transport that crosses
 interconnect or carries long-lived subscriber data leads; the access edge
 follows the handset ecosystem, which is slower than every other clock here.
 
+## Detection content for the migration period
+
+The coexistence years are observable, so instrument them. The SOC should see
+the migration, not discover it from a user complaint:
+
+- **PQ adoption rate per service:** negotiated-group distribution from TLS
+  telemetry (wire captures or key logs), trended. A drop in the ML-KEM share
+  after any change window is an alert — it means something started downgrading.
+- **Fallback spikes per client-class:** the census from the testing section
+  gives expected fallback baselines; alert on deviation. New fallback sources
+  are either new unmanaged clients or something stripping PQ in the path —
+  both worth a look.
+- **Middlebox rejection signatures:** RST-after-ClientHello patterns from the
+  inspection appliances. When the WAF firmware changes, this catches it before
+  the customers do.
+- **Register-drift alarms:** periodic external scans comparing observed key
+  exchange against the crypto register. A service whose register row says
+  "hybrid" and whose wire says "X25519" is either drifted or lying — both are
+  findings.
+
+Sigma-rule-ready log sources: TLS key logs (SSLKEYLOGFILE-based sampling),
+network flow metadata with JA3/JA4 fingerprints (PQ-capable clients have
+distinct fingerprints — the same fingerprinting attackers use to find your
+weak endpoints), and the appliances' own handshake logs where they exist.
+
+The senior framing: during coexistence, "which of my traffic is still
+classical" is a security metric with a dashboard, and its owner should be the
+same team that owns the register.
+
