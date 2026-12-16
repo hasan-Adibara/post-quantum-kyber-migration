@@ -508,3 +508,37 @@ analysis extends `ssl-tls-configuration-review` and `detection-evasion-research`
 the governance artifacts pair with `risk-assessment-method-notes` and
 `nist-csf-mapping-playbook`; and the telco overlay plugs into `telco-security-notes`
 and `gsma-fs-baseline-notes`.
+
+## The 90-day plan (what I would run this week)
+
+**Days 1–30 — see.**
+- Stand up the crypto register; run config/code/cert collection across the
+  three sources of truth. Deliverable: every key-exchange endpoint in one
+  register with data class and changeability.
+- Classify data by secrecy lifetime with the data owners (the HNDL table).
+- Start the VPN/hardware refresh conversation with procurement — the long
+  pole starts now, on a one-page memo.
+
+**Days 31–60 — prove.**
+- Enable X25519MLKEM768 on one internet-facing TLS endpoint you control
+  end-to-end (canary first, middlebox matrix before, fallback alerts wired).
+- Build the negotiated-group dashboard; own the "percent classical" metric.
+- Vendor verification: firmware-level PQ support confirmed or refuted for the
+  top ten TLS-touching products in the estate. Written answers, not roadmap
+  slides.
+
+**Days 61–90 — scale the proof.**
+- Roll out wave-1 to the remaining external TLS on current infrastructure.
+- Take the first signature-side step: open the CA/code-signing PQ conversation
+  with a dated decision point.
+- Publish the board slide: coverage curve, top five blockers, the unfixable
+  list with owners and expiries.
+
+Ninety days does not finish a migration. It converts it from a topic into a
+program with a curve, an owner, and a budget line — which is the only form
+that survives contact with an organization.
+
+---
+
+Open to senior offensive security roles anywhere — remote, hybrid, or
+relocation. LinkedIn: https://www.linkedin.com/in/hasan-adib-ara/
