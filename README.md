@@ -104,3 +104,31 @@ The operational mistake to avoid: letting the hybrid debate stall the
 inventory work. Hybrid-or-not is a per-endpoint decision; the inventory is
 global and blocking.
 
+## What actually breaks: the failure-mode catalog
+
+From watching early deployments and breaking things in labs, these are the
+recurring failures, in rough order of frequency:
+
+**1. Middlebox refusals.** Enterprise TLS-inspection appliances, WAFs, and
+load balancers with hardcoded assumptions about ClientHello size or structure
+drop or mangle PQ handshakes. The client sees timeouts with no error. This is
+the number-one production failure and it is never visible from the server side
+alone.
+
+**2. MTU and fragmentation.** A 2.3 KB key share does not fit comfortably in a
+single packet chain on constrained links. UDP-based protocols (QUIC, DTLS, and
+everything in telco that rides on them) feel this first — initial handshake
+packets that exceed the path MTU get dropped silently by some firewalls.
+
+**3. Embedded and legacy clients.** The smart meter, the IP camera, the 2018
+firmware on the branch-office router: their TLS stacks have fixed-size key
+share buffers. They do not negotiate down gracefully; they fail.
+
+**4. Session resumption asymmetries.** Hybrid handshakes with resumption paths
+that quietly drop the PQ part — the connection works, the test passes, and the
+post-quantum property silently evaporated on the resumed session.
+
+**5. The paper-compliance trap.** A library "supports ML-KEM" in a version the
+estate will not deploy until 2029. The compliance checkbox is checked. The
+traffic is still classical.
+
