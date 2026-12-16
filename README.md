@@ -33,3 +33,24 @@ answer three questions:
 Question 2 is the one that sets the calendar, because it is the only one about
 risk rather than compliance.
 
+## Harvest-now, decrypt-later: the actual calendar
+
+The honest version of the HNDL threat: nobody publicly has a cryptographically
+relevant quantum computer, and expert consensus puts one somewhere in the
+2030s, with real error bars. That uncertainty is not a reason to wait — it is
+a reason to do arithmetic per data class instead of panicking globally.
+
+The decision rule that survives contact with a board:
+
+| Data secrecy lifetime | Migration urgency | Reasoning |
+|---|---|---|
+| Secret past ~2040 (health, genomics, state secrets, IP) | Now | Recorded today, opened the day CRQC exists |
+| Secret 5–10 years (financial records, comms) | This planning cycle | Borderline; the tail of the migration takes years anyway |
+| Ephemeral or rotated secrets (session keys, TLS to short-lived data) | Low | Value decays before the threat matures |
+
+Two nuances people miss. First, the migration *tail* — the last 10% of
+legacy systems — reliably takes longer than the first 90%, so "we have time"
+burns fast. Second, authentication is a different clock: a forged signature is
+devastating the day it is forged, so code signing and firmware verification
+have a HNDL problem of their own (signed malware dated today verifies forever).
+
