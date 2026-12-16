@@ -318,3 +318,26 @@ attack surface:
 None of this argues against migrating. It argues for migrating with the same
 adversarial testing you would apply to any other change to the trust boundary.
 
+## Governance: writing it down so it survives
+
+The migration outlives the people who start it, so the artifacts matter:
+
+- **The crypto register** (from the inventory section) is a living document
+  with an owner. If it lives in a spreadsheet last touched by someone who
+  left, the migration is restarting in eighteen months.
+- **Risk acceptances have owners and expiries.** "Legacy VPN stays classical
+  until refresh, accepted by Head of Infra, revisited Q3 2027" is governance.
+  "We are aware of the risk" is a sticky note.
+- **The HNDL data-class table belongs to the data owners,** not to security.
+  Security proposes the classes; the business says which data lives where and
+  how long it matters. A secrecy-lifetime judgment made by security alone will
+  be second-guessed by the business the first time it costs money.
+- **Board language:** the one-slide version is "data recorded today can be
+  opened the day a quantum computer exists; here is the percentage of our
+  long-lived-secret traffic that is protected now, and the curve." Trends,
+  not completion claims.
+
+The audit hook that keeps it real: external assessment of the register's
+accuracy. A register that claims 90% coverage but scans at 60% has a process
+problem, not a documentation problem.
+
