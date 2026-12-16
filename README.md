@@ -457,3 +457,28 @@ The senior framing: during coexistence, "which of my traffic is still
 classical" is a security metric with a dashboard, and its owner should be the
 same team that owns the register.
 
+## Implementation pitfalls and what auditors check
+
+For the engineers touching the libraries — the bugs that matter:
+
+- **Constant-time discipline.** Kyber's reference implementations are
+  constant-time; ports and vendor forks are not, by default. The known class
+  (decapsulation on secret-dependent paths, Keccak-f variants — the
+  KyberSlash division-timing issue in late 2023 is the canonical example) is
+  exploitable in multi-tenant and co-located settings. Use the reference or
+  audited implementations; if you must port, budget for side-channel review.
+- **Implicit rejection, not error paths.** Again: a decapsulate that returns
+  an error on malformed ciphertext reintroduces the oracle ML-KEM was designed
+  to kill. Wrapper libraries have shipped this. Test it: malformed ciphertexts
+  must return pseudorandom secrets and complete in constant time.
+- **Key-combination KDF discipline.** In hybrids, the classical and PQ secrets
+  must be combined in a reviewed construction (HMAC-based, domain-separated —
+  XWing's KDF). Rolling your own concat-and-hash is how a hybrid becomes
+  weaker than either half.
+- **Randomness.** ML-KEM encapsulation consumes randomness; a bad RNG breaks
+  it exactly as badly as it broke RSA keys in 2012-era Debian. The HSM or
+  platform RNG source for Kyber keys deserves the same audit the RSA ones got.
+- **What auditors check:** FIPS 140-3 validation status of the module, the
+  constant-time claims' evidence, and the key-generation entropy source. Have
+  the answers before the assessment, not during it.
+
